@@ -5,12 +5,15 @@ import { createGameInterval, clearGameInterval } from "./timeInterval.ts";
 const states = {
 
   fallIntervalId: Infinity,
+  isOver: true,
+  isPause: false,
 
   // 游戏开始
   start() {
     store.dispatch({
       type: 'initNext' // 初始化next，next的初始化是随机的
     })
+    this.isOver = false
     store.dispatch({ type: 'changeCur', data: { type: types.T, position: { x: 0, y: 4 } } })
     this.autoFall()
   },
@@ -45,7 +48,7 @@ const states = {
       }
       const result = checkFallCollision(next, matrix)
       if (result === true) {
-        states.updateMatrix(JSON.parse(JSON.stringify(cur)))
+        states.updateMatrix()
         clearGameInterval(states.fallIntervalId)
         states.nextAround()
         states.autoFall()
@@ -57,8 +60,8 @@ const states = {
     }], 1000)
   },
   // 更新矩阵
-  updateMatrix(cur) {
-    let { matrix } = store.getState()
+  updateMatrix() {
+    let { matrix, cur } = store.getState()
     const { x, y } = cur.position
     const { type } = cur
     const newMatrix = JSON.parse(JSON.stringify(matrix))
@@ -87,6 +90,40 @@ const states = {
     store.dispatch({
       type: 'initNext' // 初始化next，next的初始化是随机的
     })
+  },
+  down() {
+    const { cur, matrix } = store.getState()
+    const block = cur.type
+    const topBlock = Array.from({length: block[0].length}).fill(-1)
+    for(let i = 0; i < block.length; i++) {
+      for(let j = 0; j < block[i].length; j++) {
+        if(block[i][j] === 1) {
+          topBlock[j] = i
+        }
+      }
+    }
+    const bottomBlock = Array.from({length: block[0].length}).fill(-1)
+    for(let i = cur.position.x + block.length; i < matrix.length; i++) {
+      for(let j = cur.position.y; j < cur.position.y + block[0].length; j++) {
+        if(matrix[i][j] === 1 && bottomBlock[j - cur.position.y] === -1) {
+          bottomBlock[j - cur.position.y] = i
+        }
+      }
+    }
+    let max = -1
+    for(let i = 0; i < topBlock.length; i++) {
+      if(bottomBlock[i] === -1 || topBlock[i] === -1) {
+        continue
+      }
+      max = Math.max(max, bottomBlock[i] - topBlock[i])
+    }
+    if(max === -1) {
+      store.dispatch({ type: 'changeCur', data: { type: cur.type, position: { x: 20 - block.length, y: cur.position.y } } })
+    } else {
+      store.dispatch({ type: 'changeCur', data: { type: cur.type, position: { x: cur.position.x + max - 1 - block.length, y: cur.position.y } } })
+    }
+    states.updateMatrix()
+    console.log(topBlock, bottomBlock)
   }
 }
 

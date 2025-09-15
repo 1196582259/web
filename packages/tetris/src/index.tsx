@@ -8,6 +8,7 @@ import store  from './store/index.ts';
 import { Provider } from 'react-redux';
 import './render/index.css'
 import states from './controls/state.ts'
+import './controls/index.ts'
 
 
 store.subscribe(() => {
@@ -18,7 +19,6 @@ const root = createRoot(document.getElementById('app') as HTMLElement);
 
 root.render(<App />);
 function App() {
-  states.start()
   return (
     <Provider store={store}>
     <FlexLayout>

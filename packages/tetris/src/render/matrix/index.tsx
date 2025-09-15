@@ -34,7 +34,6 @@ export default class Matrix extends React.Component<MatrixProps> {
     if(matrix) {
       result = JSON.parse(JSON.stringify(matrix))
     }
-    debugger
     if(cur) {
       const {position: {x, y}, type} = cur
       type.forEach((row, rowIndex) => {

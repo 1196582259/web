@@ -14,7 +14,6 @@ const initState = Array.from({ length: 20 }).map(() => {
 export default function matrixReducer(state = initState, action: { type: string, data: any }) {
   switch (action.type) {
     case actionType.MATRIX:
-      debugger
       return action.data
     default:
       return state
