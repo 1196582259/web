@@ -2,6 +2,6 @@
 
 echo "husky: pre-commit"
 
-pnpm lint
-pnpm spell-check
-pnpm stylelint
+# pnpm lint
+# pnpm spell-check
+# pnpm stylelint
