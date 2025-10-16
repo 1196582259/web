@@ -50,7 +50,7 @@ const randomRound = (arr:Array<number|string>) => {
   return arr[random]
 }
 
-const rotate = (type: Array<Array<number>>, rotate: number) => {
+export const rotate = (type: Array<Array<number>>, rotate: number) => {
   if(rotate === 1) {
     const rows = type.length
     const cols = type[0]!.length

@@ -1,0 +1,10 @@
+.flex {
+  display: flex;
+}
+
+
+.t-ui-button {
+  padding: 10px 20px;
+  border: 1px solid #000;
+  border-radius: 5px;
+}

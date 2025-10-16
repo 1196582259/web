@@ -1,6 +1,6 @@
 import React from "react";
 import Matrix from "./matrix/index.tsx";
-import {connect} from 'react-redux'
+import { connect } from 'react-redux'
 
 
 interface GameViewProps {
@@ -21,14 +21,6 @@ export class GameView extends React.Component<GameViewProps> {
     }
   }
 
-  override UNSAFE_componentWillReceiveProps(nextProps: GameViewProps) {
-    this.state = {
-      cur: nextProps.cur,
-      matrix: nextProps.matrix
-    }
-  }
-
-
   override componentDidMount() {
   }
 
@@ -36,15 +28,12 @@ export class GameView extends React.Component<GameViewProps> {
   }
 
   override render() {
-    const { isOver, cur, matrix } = this.state
     return (
       <div>
         <h1>Game View</h1>
         <div style={{}}>
-          <Matrix 
-            cur={cur}
-            matrix={matrix}
-            isOver={isOver}
+          <Matrix
+            cur={this.props.cur}
           ></Matrix>
         </div>
       </div>
@@ -52,11 +41,9 @@ export class GameView extends React.Component<GameViewProps> {
   }
 }
 
-const mapStateProps = (state) => {
-  return {
-    cur: state.cur,
-    matrix: state.matrix
-  }
-}
-
-export default connect(mapStateProps)(GameView)
+export default connect((state) => ({
+  cur: state.cur,
+  rows: state.rows,
+  cols: state.cols,
+  matrix: state.matrix
+}))(GameView)

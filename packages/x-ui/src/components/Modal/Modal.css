@@ -1,0 +1,29 @@
+.xui-modal{
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    /* height: 50%; */
+    width: 50%;
+    background-color: #fff;
+    padding: 16px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+.xui-modal-title{
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 16px;
+}
+
+.xui-modal-content{
+    width: 100%;
+    height: calc(100% - 96px);
+}
+
+
+.xui-modal-footer{
+    display: flex;
+    
+    height: 48px;
+    justify-content: flex-end;
+}

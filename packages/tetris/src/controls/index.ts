@@ -1,4 +1,4 @@
-import states from "./state.ts"; 
+import states from "./state.ts";
 
 const keyboard = {
   37: 'left',
@@ -14,18 +14,30 @@ const keyboard = {
 
 const keyDown = (e: KeyboardEvent) => {
   const action = e.code
-  if(action === 'Space') {
-    if(states.isOver) {
+  if (action === 'Space') {
+    if (states.isOver) {
       states.start()
-    } else if(states.isPause) {
+    } else if (states.isPause) {
       states.isPause = false
       states.autoFall()
     } else {
       states.isPause = true
       clearInterval(states.fallIntervalId)
     }
-  } else if(action === 'ArrowDown') {
+  }
+  if (states.isOver) {
+    return
+  } else if (action === 'ArrowDown') {
+    clearInterval(states.fallIntervalId)
     states.down()
+    states.nextAround()
+    states.autoFall()
+  } else if (action === 'ArrowLeft') {
+    states.left()
+  } else if (action === 'ArrowRight') {
+    states.right()
+  } else if (action === 'ArrowUp') {
+    states.rotate()
   }
 }
 

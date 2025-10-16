@@ -1,0 +1,12 @@
+.page-menu {
+  width: 200px;
+}
+.page-menu ul {
+  list-style: none;
+}
+.page-menu ul li {
+  padding: 10px 5px;
+}
+.page-menu ul li:hover {
+  background-color: #f5f5f5;
+}

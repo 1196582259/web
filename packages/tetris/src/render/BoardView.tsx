@@ -42,24 +42,6 @@ export function BoardView(props: { children: React.ReactNode }) {
   );
 }
 
-function BlockView(props: { type: Array<Array<number>>, position: { x: number, y: number } }) {
-  const { type, position } = props;
-  return (
-    <div style={{ display: 'flex', flexDirection: 'column', position: 'absolute', transform: `translateX(${props.position.x * 2}vh) translateY(${props.position.y * 2}vh)` }}>
-      {type.map((row, rowIndex) => (
-        <div key={rowIndex} style={{ display: 'flex', flexDirection: 'row' }}>
-          {row.map((cell, colIndex) => (
-            <div key={`${rowIndex}-${colIndex}`} style={{ display: 'flex', flexDirection: 'row', height: '2vh', width: '2vh' }}>
-              {cell === 1 ? <div style={{ background: 'rgb(124, 121, 103)', height: '100%', width: '100%', border: '1px solid #fff' }}></div> : null}
-
-            </div>
-          ))}
-        </div>
-      ))}
-    </div>
-  )
-}
-
 
 export function AuthorInfo() {
   return (

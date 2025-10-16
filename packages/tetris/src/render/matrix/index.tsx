@@ -3,11 +3,11 @@ import React from 'react'
 import './index.scss'
 
 import { curType, matrixType } from '../../data/matrix/index.ts'
+import store from '../../store/index.ts'
 
 interface MatrixProps {
   matrix?: matrixType,
   cur?: curType,
-  isOver: boolean
 }
 
 export default class Matrix extends React.Component<MatrixProps> {
@@ -23,13 +23,11 @@ export default class Matrix extends React.Component<MatrixProps> {
   }
 
   // props更新时触发
-  override UNSAFE_componentWillReceiveProps(nextProps: MatrixProps) {
-    const over = this.over()
-  }
 
   getRenderMatrix(props: MatrixProps = this.props): matrixType {
-    const {cur, matrix} = props
-    console.log(cur?.position)
+    const {matrix} = store.getState()
+    const {cur} = this.props
+    // const {cur, matrix} = props
     let result = [[]] as matrixType
     if(matrix) {
       result = JSON.parse(JSON.stringify(matrix))
@@ -59,7 +57,7 @@ export default class Matrix extends React.Component<MatrixProps> {
     
   }
   override render() {
-    const matrix = this.state.matrix
+    const matrix = this.getRenderMatrix()
 
     return (
       <div className="matrix">

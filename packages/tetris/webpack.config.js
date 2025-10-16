@@ -36,6 +36,13 @@ export default {
         test: /\.scss$/,
         use: ['style-loader', 'css-loader', 'sass-loader'],
         exclude: /node_modules/
+      },
+      {
+        test: /\.mp3$/,
+        type: 'asset/resource',
+        generator: {
+          filename: 'resource/[name][ext]'
+        }
       }
     ]
   },

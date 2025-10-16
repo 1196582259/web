@@ -1,0 +1,23 @@
+{
+  "name": "@learn/x-ui",
+  "version": "1.0.0",
+  "description": "X-UI组件库",
+  "main": "./src/index.ts",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "webpack-dev-server",
+    "build": "webpack --mode production"
+  },
+  "keywords": [
+    "ui",
+    "components",
+    "react"
+  ],
+  "author": "",
+  "license": "ISC",
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

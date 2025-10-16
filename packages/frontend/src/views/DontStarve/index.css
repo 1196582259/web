@@ -1,0 +1,10 @@
+.dont-starve{
+    height: 100vh;
+}
+.dont-starve-content{
+    display: flex;
+    flex-wrap: wrap;
+}
+.dont-starve-content-server{
+    margin: 16px;
+}

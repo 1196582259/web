@@ -1,0 +1,36 @@
+.xui-switch-label{
+    display: flex;
+}
+
+.xui-switch-input{
+    width: 0;
+    height: 0;
+}
+
+.xui-switch-track{
+    position: relative;
+    display: flex;
+    width: 40px;
+    height: 20px;
+    border-radius: 10px;
+    background-color: #e0e0e0;
+    cursor: pointer;
+    transition: background-color 0.3s ease-in-out;
+}
+.xui-switch-thumb{
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    display: flex;
+    width: 16px;
+    height: 16px;
+    border-radius: 8px;
+    background-color: #fff;
+    transition: transform 0.3s ease-in-out;
+}
+.xui-switch-input:checked + .xui-switch-track{
+    background-color: #4285f4;
+}
+.xui-switch-input:checked + .xui-switch-track .xui-switch-thumb{
+    transform: translateX(20px);
+}
