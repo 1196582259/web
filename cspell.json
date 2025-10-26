@@ -32,7 +32,9 @@
     "cascader",
     "backtop",
     "popconfirm",
-    "msgbox"
+    "msgbox",
+    "gameplayer",
+    "DontStarve"
   ],
   "ignoreWords": [
     "WXAPI",

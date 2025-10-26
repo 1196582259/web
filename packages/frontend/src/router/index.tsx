@@ -1,4 +1,4 @@
-import { createHashRouter } from "../routerJs/ReactRouterDOM/index.tsx";
+import { createHashRouter } from "../routerJs/ReactRouterDOM/index";
 import React, { lazy } from "react";
 
 const Home = lazy(() => import('../views/Home'));

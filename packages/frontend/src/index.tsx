@@ -12,31 +12,6 @@ import { MantineProvider } from '@mantine/core';
 import '@mantine/core/styles.css';
 import '@mantine/dates/styles.css';
 
-import { MyPromise } from '../utils/myPromise.ts';
-
-
-const b = new MyPromise((resolve, reject) => {
-  resolve(123)
-  // setTimeout(() => {
-  //   console.log('constructor myPromise')
-  //   resolve(123)
-  // }, 2000)
-}).then(value => {
-  console.log('value1', value)
-  return value+'!'
-})
-
-b.then((value) => {
-  return new Promise((resolve, reject) => {
-    setTimeout(() => {
-      console.log('value2', value)
-      resolve(value+'!!')
-    }, 1000)
-  })
-}).then(value => {
-  console.log('value4', value)
-})
-
 function App() {
   const list = [
     {
@@ -47,6 +22,10 @@ function App() {
       title: '关于',
       url: '/about',
     },
+    {
+      title: '饥荒',
+      url: '/dontStarve',
+    }
   ]
   return (
     <MantineProvider>
@@ -62,7 +41,6 @@ const root = createRoot(document.getElementById('app') as HTMLElement);
 root.render(<App />);
 hashRouter();
 historyRouter();
-console.log(11);
 Object.defineProperty(Function.prototype, 'myBind', {
   value: function (thisArg: Function, ...args: any[]) {
     const originalFunc = this;
@@ -70,7 +48,7 @@ Object.defineProperty(Function.prototype, 'myBind', {
       throw new TypeError('Bind must be called on a function');
     }
 
-    const boundFunc = function (...args2: any[]) {
+    const boundFunc = function (this: unknown, ...args2: any[]) {
       const totalArgs = [...args, ...args2];
       if (this instanceof boundFunc) {
         // 作为构造函数调用时，this 指向实例对象
@@ -82,10 +60,6 @@ Object.defineProperty(Function.prototype, 'myBind', {
     return boundFunc;
   }
 });
-
-const func = function (this: any, a: number, b: number) {
-  return this.a + a + b;
-};
 
 
 

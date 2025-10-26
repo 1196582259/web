@@ -48,6 +48,7 @@
     "@mantine/form": "8.3.3",
     "@mantine/dates": "8.3.3",
     "@nestjs/cli": "11.0.10",
-    "ts-node": "^10.9.1"
+    "ts-node": "^10.9.1",
+    "ts-loader": "9.5.1"
   }
 }

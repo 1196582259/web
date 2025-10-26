@@ -1,7 +1,7 @@
 import Button from './components/Button';
 import Card from './components/Card';
 import Switch from './components/Switch';
-import Modal from './components/Modal';
+import Modal from './components/Modal/index';
 
 
 

@@ -2,18 +2,15 @@
   // Visit https://aka.ms/tsconfig to read more about this file
   "compilerOptions": {
     // File Layout
-    "rootDir": "./src",
-    // "outDir": "./dist",
+    "rootDirs": ["."],
+    "outDir": "./dist",
     "baseUrl": ".", // 基础URL，用于解析非相对路径模块
-    "paths": {
-      "@/*": ["src/*"] // 将@映射到src目录
-    },
-    // 在node16模块解析模式下，允许导入带.ts扩展名的文件
-    "allowImportingTsExtensions": true,
+    "paths": { "@/*": ["src/*"], "@learn/x-ui": ["../x-ui/src/index.ts"] },
+    // "allowImportingTsExtensions": true, //允许导入带.ts扩展名的文件
     // Environment Settings
     // See also https://aka.ms/tsconfig/module
-    "module": "node16",  // 模块系统
-    "moduleResolution": "node16",  // 模块解析策略
+    "module": "ESNext",  // 模块系统
+    "moduleResolution": "bundler",  // 模块解析策略
     "esModuleInterop": true,  // 允许使用import语句导入CommonJS模块
     "target": "esnext",  // 目标 ECMAScript 版本
     "types": [],  // 类型声明文件
@@ -33,14 +30,14 @@
 
     // Style Options
     "noImplicitReturns": true, // 禁止函数没有返回值
-    "noImplicitOverride": true, // 禁止类的子类中没有调用super()
+    "noImplicitOverride": true, // 禁止类的子类中没有调用super()，且子类中没有重写父类的方法
     // "noUnusedLocals": true,
     // "noUnusedParameters": true,
     // "noFallthroughCasesInSwitch": true,
     // "noPropertyAccessFromIndexSignature": true,
 
     // Recommended Options
-    "strict": true,
+    "strict": true, // 严格模式
     "jsx": "react-jsx",
     "lib": ["esnext", "dom"],
     "verbatimModuleSyntax": true,
@@ -48,6 +45,8 @@
     "noUncheckedSideEffectImports": true,
     "moduleDetection": "force",
     "skipLibCheck": true,
-    "noEmit": true,
-  }
+    "noEmit": false, // 禁止生成任何输出（需删除或设为 false）
+  },
+  "include": ["src/**/*", "declarations.d.ts", "../x-ui/src/**/*.d.ts"], // 指定需要编译的文件
+  "exclude": ["node_modules", "dist"]
 }

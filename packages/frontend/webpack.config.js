@@ -13,7 +13,7 @@ export default {
   output: {
     clean: true, // 打包前清理dist目录
     path: __dirname + '/dist', // 输出目录
-    filename: 'main.js', // 输出文件名
+    filename: 'main.js' // 输出文件名
   },
   devServer: {
     historyApiFallback: true
@@ -22,16 +22,20 @@ export default {
     rules: [
       {
         test: /\.tsx?$/,
-        use: 'babel-loader',
-        exclude: /node_modules/,
+        use: [
+          {
+            loader: 'ts-loader',
+          }
+        ],
+        exclude: /node_modules/
       },
       {
         test: /\.css$/,
-        use: ['style-loader', 'css-loader'],
+        use: ['style-loader', 'css-loader']
       }
-    ],
+    ]
   },
-    plugins: [
+  plugins: [
     new HtmlWebpackPlugin({
       template: './src/index.html'
     })
@@ -40,6 +44,8 @@ export default {
     extensions: ['.tsx', '.ts', '.js'],
     alias: {
       '@': path.resolve(__dirname, 'src'),
-    },
-  },
-}
+      '/': path.resolve(__dirname),
+      "@learn/x-ui": path.resolve(__dirname, "../x-ui/src")
+    }
+  }
+};

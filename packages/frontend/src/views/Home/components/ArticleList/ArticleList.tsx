@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import './ArticleList.css';
-import { ajax } from '../../../../http/ajax.ts';
+import { ajax } from '../../../../http/ajax';
 
 interface Article {
   id: number;

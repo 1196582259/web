@@ -1,16 +1,19 @@
 {
   // Visit https://aka.ms/tsconfig to read more about this file
   "compilerOptions": {
+    "composite": true, // 开启增量编译，用于库项目
     // File Layout
-    // "rootDir": "./src",
-    // "outDir": "./dist",
-
+    "rootDir": ".",
+    "outDir": "./dist",
+    "baseUrl": ".", // 基础URL，用于解析非相对路径模块
+    "paths": { "@/*": ["src/*"] },
+    // "allowImportingTsExtensions": true, //允许导入带.ts扩展名的文件
     // Environment Settings
     // See also https://aka.ms/tsconfig/module
-    "module": "node16",  // 模块系统
-    "moduleResolution": "node16",  // 模块解析策略
+   "module": "NodeNext", // 与 moduleResolution 一致
+    "moduleResolution": "NodeNext",
     "esModuleInterop": true,  // 允许使用import语句导入CommonJS模块
-    "target": "esnext",  // 目标 ECMAScript 版本
+    "target": "ES2020",  // 目标 ECMAScript 版本
     "types": [],  // 类型声明文件
     // For nodejs:
     // "lib": ["esnext"],
@@ -28,14 +31,14 @@
 
     // Style Options
     "noImplicitReturns": true, // 禁止函数没有返回值
-    "noImplicitOverride": true, // 禁止类的子类中没有调用super()
+    "noImplicitOverride": true, // 禁止类的子类中没有调用super()，且子类中没有重写父类的方法
     // "noUnusedLocals": true,
     // "noUnusedParameters": true,
     // "noFallthroughCasesInSwitch": true,
     // "noPropertyAccessFromIndexSignature": true,
 
     // Recommended Options
-    "strict": true,
+    "strict": true, // 严格模式
     "jsx": "react-jsx",
     "lib": ["esnext", "dom"],
     "verbatimModuleSyntax": true,
@@ -43,6 +46,8 @@
     "noUncheckedSideEffectImports": true,
     "moduleDetection": "force",
     "skipLibCheck": true,
-    // "noEmit": true,
-  }
+    "noEmit": false, // 禁止生成任何输出（需删除或设为 false）
+  },
+  "include": ["src/**/*", "declarations.d.ts"], // 指定需要编译的文件
+  "exclude": ["node_modules", "dist"]
 }

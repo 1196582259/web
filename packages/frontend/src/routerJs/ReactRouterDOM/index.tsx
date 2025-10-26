@@ -25,7 +25,12 @@ export const createHashRouter = (routes: RouteObject[]) => {
   } as RouterObject;
 };
 
-export class RouterProvider extends React.Component<RouterProviderProps> {
+interface RouterProviderState {
+  currentRoute: RouteObject | undefined;
+  url: string;
+}
+
+export class RouterProvider extends React.Component<RouterProviderProps, RouterProviderState> {
   constructor(props: RouterProviderProps) {
     super(props);
     const { router } = this.props;
@@ -36,10 +41,10 @@ export class RouterProvider extends React.Component<RouterProviderProps> {
     };
   }
 
-  componentDidMount(): void {
+  override componentDidMount(): void {
     window.addEventListener('hashchange', this.handleHashChange);
   }
-  componentWillUnmount(): void {
+  override componentWillUnmount(): void {
     window.removeEventListener('hashchange', this.handleHashChange);
   }
   handleHashChange = () => {
@@ -52,7 +57,7 @@ export class RouterProvider extends React.Component<RouterProviderProps> {
     });
   };
 
-  render() {
+  override render() {
     const { router } = this.props;
     const { currentRoute } = this.state;
     return <>{currentRoute?.element}</>;

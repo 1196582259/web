@@ -2,8 +2,8 @@ import React from 'react';
 import { Button } from '@learn/x-ui';
 import './index.css';
 
-import {PageMenu} from './components/PageMenu/PageMenu.tsx'
-import {ArticleList} from './components/ArticleList/ArticleList.tsx'
+import {PageMenu} from './components/PageMenu/PageMenu'
+import {ArticleList} from './components/ArticleList/ArticleList'
 
 
 function Home() {

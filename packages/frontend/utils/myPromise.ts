@@ -62,8 +62,8 @@ export class MyPromise {
         if (typeof queueMicrotask === 'function') {
             queueMicrotask(callback)
             return
-        } else if(typeof process === 'object' && typeof process.nextTick === 'function') {
-            process.nextTick(callback)
+        } else if(typeof (globalThis as any).process === 'object' && typeof (globalThis as any).process.nextTick === 'function') {
+            (globalThis as any).process.nextTick(callback)
             return
         } else {
             setTimeout(callback, 0)

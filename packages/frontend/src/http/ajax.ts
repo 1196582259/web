@@ -1,4 +1,14 @@
-export const ajax = ({ url, method = 'GET', data = {}, headers = {} }) => {
+export const ajax = ({
+  url,
+  method = 'GET',
+  data = {},
+  headers = {}
+}: {
+  url: string;
+  method?: string;
+  data?: Record<string, any>;
+  headers?: Record<string, string>;
+}) => {
   let body = undefined;
   if (method === 'GET') {
     let body = undefined;
@@ -10,7 +20,6 @@ export const ajax = ({ url, method = 'GET', data = {}, headers = {} }) => {
   }
   return fetch(url, {
     method,
-    body,
     headers: {
       'Content-Type': 'application/json',
       ...headers

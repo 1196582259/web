@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import './PageMenu.css'
-import {ajax} from '../../../../http/ajax.ts'
+import {ajax} from '../../../../http/ajax'
 
 
 const fetchPageMenu = async () => {

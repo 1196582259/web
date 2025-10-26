@@ -7,7 +7,7 @@ interface RouterProviderProps {
 }
 
 const AsyncComponent = lazy(() => {
-  return import('./tmp.tsx');
+  return import('./tmp');
 });
 
 class RouterProvider extends React.Component<RouterProviderProps> {
@@ -15,7 +15,7 @@ class RouterProvider extends React.Component<RouterProviderProps> {
     super(props);
   }
 
-  render() {
+  override render() {
     return (
       <div>
         <React.Suspense fallback={null}>

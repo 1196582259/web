@@ -1,7 +1,5 @@
 import React from 'react';
-import type { ButtonHTMLAttributes } from 'react';
-import { Box } from '../../core/Box/Box.tsx';
-import type { BoxProps } from '../../core/Box/Box.tsx';
+import { type BoxProps, Box } from '../../core/Box/Box';
 
 import './styles.css'
 

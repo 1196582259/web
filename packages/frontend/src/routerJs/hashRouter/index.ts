@@ -1,4 +1,4 @@
-import routerParser from '../routerParser/index.ts';
+import routerParser from '../routerParser/index';
 
 
 const hashRouter = () => {
