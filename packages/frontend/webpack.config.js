@@ -16,7 +16,7 @@ export default {
     filename: 'main.js' // 输出文件名
   },
   devServer: {
-    historyApiFallback: true
+    historyApiFallback: true // 开启历史路由模式
   },
   module: {
     rules: [
@@ -24,7 +24,7 @@ export default {
         test: /\.tsx?$/,
         use: [
           {
-            loader: 'ts-loader',
+            loader: 'ts-loader'
           }
         ],
         exclude: /node_modules/
@@ -45,7 +45,7 @@ export default {
     alias: {
       '@': path.resolve(__dirname, 'src'),
       '/': path.resolve(__dirname),
-      "@learn/x-ui": path.resolve(__dirname, "../x-ui/src")
+      '@learn/x-ui': path.resolve(__dirname, '../x-ui/src')
     }
   }
 };

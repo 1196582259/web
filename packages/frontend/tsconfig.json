@@ -9,18 +9,18 @@
     // "allowImportingTsExtensions": true, //允许导入带.ts扩展名的文件
     // Environment Settings
     // See also https://aka.ms/tsconfig/module
-    "module": "ESNext",  // 模块系统
-    "moduleResolution": "bundler",  // 模块解析策略
-    "esModuleInterop": true,  // 允许使用import语句导入CommonJS模块
-    "target": "esnext",  // 目标 ECMAScript 版本
-    "types": [],  // 类型声明文件
+    "module": "ESNext", // 模块系统
+    "moduleResolution": "bundler", // 模块解析策略
+    "esModuleInterop": true, // 允许使用import语句导入CommonJS模块
+    "target": "esnext", // 目标 ECMAScript 版本
+    "types": [], // 类型声明文件
     // For nodejs:
     // "lib": ["esnext"],
     // "types": ["node"],
     // and npm install -D @types/node
 
     // Other Outputs
-    "sourceMap": true,  // 生成source map文件
+    "sourceMap": true, // 生成source map文件
     "declaration": true, // 生成声明文件
     "declarationMap": true, // 生成声明文件的source map文件
 
@@ -38,14 +38,14 @@
 
     // Recommended Options
     "strict": true, // 严格模式
-    "jsx": "react-jsx",
+    "jsx": "react-jsx", // 启用React的JSX语法
     "lib": ["esnext", "dom"],
     "verbatimModuleSyntax": true,
     "isolatedModules": true,
     "noUncheckedSideEffectImports": true,
     "moduleDetection": "force",
     "skipLibCheck": true,
-    "noEmit": false, // 禁止生成任何输出（需删除或设为 false）
+    "noEmit": false // 禁止生成任何输出（需删除或设为 false）
   },
   "include": ["src/**/*", "declarations.d.ts", "../x-ui/src/**/*.d.ts"], // 指定需要编译的文件
   "exclude": ["node_modules", "dist"]
